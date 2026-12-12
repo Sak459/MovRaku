@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Rakuen Anime - Buscar</title>
+<title>Rakuen Hentai - Buscar</title>
 
 <style>
 :root{
@@ -25,9 +25,7 @@
   -webkit-touch-callout:none;
 }
 
-html{
-  scroll-behavior:smooth;
-}
+html{scroll-behavior:smooth;}
 
 body{
   font-family:'Segoe UI',Arial,sans-serif;
@@ -51,11 +49,7 @@ header{
   width:100%;
   padding:28px 18px 20px;
   background:
-    radial-gradient(
-      ellipse at top,
-      rgba(255,60,120,.13),
-      transparent 65%
-    ),
+    radial-gradient(ellipse at top,rgba(255,60,120,.13),transparent 65%),
     #0b0b0b;
   border-bottom:1px solid rgba(255,255,255,.06);
 }
@@ -65,9 +59,7 @@ header{
   margin:auto;
 }
 
-.header-title{
-  margin-bottom:22px;
-}
+.header-title{margin-bottom:22px;}
 
 .header-title h1{
   font-size:1.65rem;
@@ -75,9 +67,7 @@ header{
   letter-spacing:.3px;
 }
 
-.header-title h1 span{
-  color:var(--accent);
-}
+.header-title h1 span{color:var(--accent);}
 
 .header-title p{
   margin-top:5px;
@@ -95,12 +85,23 @@ header{
 
 .search-icon{
   position:absolute;
-  left:17px;
+  left:16px;
   top:50%;
   transform:translateY(-50%);
-  font-size:1.15rem;
-  color:var(--accent);
+  width:21px;
+  height:21px;
+  fill:none;
+  stroke:var(--accent);
+  stroke-width:1.8;
+  stroke-linecap:round;
+  stroke-linejoin:round;
   pointer-events:none;
+  transition:transform .25s ease,stroke .25s ease;
+}
+
+.buscador:focus-within .search-icon{
+  transform:translateY(-50%) scale(1.08);
+  stroke:#ff75a0;
 }
 
 .buscador input{
@@ -116,15 +117,78 @@ header{
   transition:.25s;
 }
 
-.buscador input::placeholder{
-  color:#777;
-}
+.buscador input::placeholder{color:#777;}
 
 .buscador input:focus{
   border-color:var(--accent);
   background:#1d171a;
   box-shadow:0 0 0 3px rgba(255,60,120,.10);
 }
+
+/* ================= FILTRO TIPO ================= */
+
+.tipo-heading{
+  margin-bottom:10px;
+  color:#aaa;
+  font-size:.75rem;
+  font-weight:800;
+  letter-spacing:1px;
+  text-transform:uppercase;
+}
+
+.filtro-tipo{
+  display:flex;
+  gap:9px;
+  margin-bottom:21px;
+}
+
+.filtro-tipo button{
+  flex:1;
+  min-height:46px;
+  padding:0 10px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  background:#191919;
+  border:1px solid #303030;
+  border-radius:11px;
+  color:#aaa;
+  font-size:.78rem;
+  font-weight:750;
+  cursor:pointer;
+  transition:background .25s,border-color .25s,color .25s,transform .2s;
+}
+
+.filtro-tipo button svg{
+  width:19px;
+  height:19px;
+  flex-shrink:0;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.7;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  transition:transform .25s;
+}
+
+.filtro-tipo button:hover{
+  border-color:rgba(255,60,120,.5);
+  color:white;
+}
+
+.filtro-tipo button.activo{
+  background:rgba(255,60,120,.13);
+  border-color:var(--accent);
+  color:var(--accent);
+  box-shadow:0 4px 12px rgba(255,60,120,.12);
+}
+
+.filtro-tipo button.activo svg{
+  stroke:var(--accent);
+}
+
+.filtro-tipo button:active{transform:scale(.96);}
 
 /* ================= FILTRO ALFABÉTICO ================= */
 
@@ -147,9 +211,7 @@ header{
   -webkit-overflow-scrolling:touch;
 }
 
-.filtro-letras::-webkit-scrollbar{
-  display:none;
-}
+.filtro-letras::-webkit-scrollbar{display:none;}
 
 .filtro-letras button{
   flex:0 0 34px;
@@ -272,9 +334,7 @@ header{
   transition:transform .2s,border-color .2s;
 }
 
-.serie:active{
-  transform:scale(.97);
-}
+.serie:active{transform:scale(.97);}
 
 .poster{
   width:100%;
@@ -304,9 +364,7 @@ header{
   transition:opacity .4s ease;
 }
 
-.poster img.loaded{
-  opacity:1;
-}
+.poster img.loaded{opacity:1;}
 
 /* ================= TÍTULO ================= */
 
@@ -484,17 +542,11 @@ header{
 
 @media(min-width:600px){
 
-  header{
-    padding:32px 28px 23px;
-  }
+  header{padding:32px 28px 23px;}
 
-  .header-title h1{
-    font-size:1.9rem;
-  }
+  .header-title h1{font-size:1.9rem;}
 
-  .catalog-section{
-    padding:28px 25px 45px;
-  }
+  .catalog-section{padding:28px 25px 45px;}
 
   .catalogo{
     grid-template-columns:repeat(4,minmax(0,1fr));
@@ -505,7 +557,6 @@ header{
     font-size:.72rem;
     min-height:43px;
   }
-
 }
 
 /* ================= PC ================= */
@@ -522,36 +573,25 @@ header{
     border-color:rgba(255,60,120,.4);
   }
 
-  .titulo-serie{
-    font-size:.75rem;
-  }
-
+  .titulo-serie{font-size:.75rem;}
 }
 
 /* ================= MOVILES PEQUEÑOS ================= */
 
 @media(max-width:370px){
 
-  header{
-    padding:23px 12px 17px;
-  }
+  header{padding:23px 12px 17px;}
 
-  .catalog-section{
-    padding:18px 10px 35px;
-  }
+  .catalog-section{padding:18px 10px 35px;}
 
-  .catalogo{
-    gap:10px 8px;
-  }
+  .catalogo{gap:10px 8px;}
 
   .titulo-serie{
     font-size:.58rem;
     padding:7px 3px;
   }
 
-  .ordenar{
-    gap:6px;
-  }
+  .ordenar{gap:6px;}
 
   .ordenar button,
   #btnReset{
@@ -559,6 +599,18 @@ header{
     font-size:.68rem;
   }
 
+  .filtro-tipo{gap:6px;}
+
+  .filtro-tipo button{
+    padding:0 5px;
+    font-size:.69rem;
+    gap:5px;
+  }
+
+  .filtro-tipo button svg{
+    width:17px;
+    height:17px;
+  }
 }
 
 /* ================= BLOQUEOS ================= */
@@ -589,24 +641,85 @@ body{
 <!-- ================= HEADER ================= -->
 
 <header>
-
   <div class="header-content">
 
     <div class="header-title">
       <h1>Explorar <span>Contenido</span></h1>
-      <p>Encuentra tu próxima serie favorita</p>
     </div>
 
-    <!-- BUSCADOR -->
+    <!-- BUSCADOR CON SVG -->
 
     <div class="buscador">
-      <span class="search-icon">⌕</span>
+
+      <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="10.8" cy="10.8" r="6.8"/>
+        <path d="m16 16 4.2 4.2"/>
+      </svg>
+
       <input
         type="text"
         id="inputBusqueda"
         placeholder="Busca tu contenido favorito..."
         autocomplete="off"
       >
+
+    </div>
+
+    <!-- FILTRO POR TIPO CON SVG -->
+
+    <div class="tipo-heading">Tipo de contenido</div>
+
+    <div class="filtro-tipo" id="filtroTipo">
+
+      <!-- TODOS -->
+
+      <button type="button" class="activo" data-tipo="todos">
+
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+          <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+          <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+          <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+        </svg>
+
+        Todos
+
+      </button>
+
+      <!-- SERIES -->
+
+      <button type="button" data-tipo="tv">
+
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="13" rx="2"/>
+          <path d="M8 21h8"/>
+          <path d="M12 17v4"/>
+          <path d="m10 8 5 2.5-5 2.5z"/>
+        </svg>
+
+        Series
+
+      </button>
+
+      <!-- PELÍCULAS -->
+
+      <button type="button" data-tipo="movie">
+
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="16" rx="2"/>
+          <path d="M7 4v16"/>
+          <path d="M17 4v16"/>
+          <path d="M3 9h4"/>
+          <path d="M3 15h4"/>
+          <path d="M17 9h4"/>
+          <path d="M17 15h4"/>
+          <path d="m10 9 4 3-4 3z"/>
+        </svg>
+
+        Películas
+
+      </button>
+
     </div>
 
     <!-- FILTRO ALFABÉTICO -->
@@ -626,7 +739,6 @@ body{
     </div>
 
   </div>
-
 </header>
 
 <!-- ================= CATÁLOGO ================= -->
@@ -635,7 +747,7 @@ body{
 
   <div class="catalog-heading">
     <h2><span>▌</span>Catálogo</h2>
-    <div class="catalog-label">Rakuen Hentai</div>
+    <div class="catalog-label"></div>
   </div>
 
   <div id="mensaje-vacio">No se encontraron series.</div>
@@ -1211,7 +1323,7 @@ body{
   
   <div class="serie"
      data-id="100088"
-     data-tipo="movie"
+     data-tipo="tv"
      data-nombre="The Last of Us: Season 2"
      data-poster="https://image.tmdb.org/t/p/w500/lbHSHrgBPl0gQAcS0lHIcyp1CnZ.jpg">
     <div class="poster">
@@ -1310,62 +1422,40 @@ const loading = document.getElementById("loading");
 
 const PLACEHOLDER = "https://appassets.androidplatform.net/assets/images/placeholder.jpeg";
 
-
 /* ================= CACHÉ TMDB ================= */
 
 const CACHE_VERSION = "v1";
 const CACHE_KEY = "rakuen_tmbd_cache_" + CACHE_VERSION;
-
 const CACHE_DURATION = 30 * 24 * 60 * 60 * 1000;
 
 function obtenerCache(){
 
     try{
-
-        return JSON.parse(
-            localStorage.getItem(CACHE_KEY)
-        ) || {};
-
+        return JSON.parse(localStorage.getItem(CACHE_KEY)) || {};
     }catch(e){
-
-        console.log("Error leyendo caché:", e);
-
+        console.log("Error leyendo caché:",e);
         return {};
-
     }
 
 }
-
 
 function guardarCache(cache){
 
     try{
-
-        localStorage.setItem(
-            CACHE_KEY,
-            JSON.stringify(cache)
-        );
-
+        localStorage.setItem(CACHE_KEY,JSON.stringify(cache));
     }catch(e){
-
-        console.log("Error guardando caché:", e);
-
+        console.log("Error guardando caché:",e);
     }
 
 }
-
 
 /* ================= CARGAR TMDB ================= */
 
 async function cargarTMDB(){
 
-    const tarjetas =
-        Array.from(document.querySelectorAll(".serie"));
-
+    const tarjetas = Array.from(document.querySelectorAll(".serie"));
     const cache = obtenerCache();
-
     const nuevasPeticiones = [];
-
 
     tarjetas.forEach(tarjeta => {
 
@@ -1374,176 +1464,99 @@ async function cargarTMDB(){
 
         if(!id || !tipo) return;
 
-
         const cacheId = `${tipo}_${id}`;
-
         const almacenado = cache[cacheId];
-
-
-        /* ================= CACHE VÁLIDA ================= */
 
         if(
             almacenado &&
             almacenado.timestamp &&
-            (Date.now() - almacenado.timestamp)
-                < CACHE_DURATION
+            (Date.now()-almacenado.timestamp)<CACHE_DURATION
         ){
 
-            aplicarDatosTMDB(
-                tarjeta,
-                almacenado.data
-            );
-
+            aplicarDatosTMDB(tarjeta,almacenado.data);
             return;
 
         }
 
-
-        /* ================= NUEVA PETICIÓN ================= */
-
-        nuevasPeticiones.push({
-            tarjeta,
-            id,
-            tipo,
-            cacheId
-        });
+        nuevasPeticiones.push({tarjeta,id,tipo,cacheId});
 
     });
 
-
-    if(nuevasPeticiones.length === 0){
-
-        console.log(
-            "✅ Todas las series fueron cargadas desde caché"
-        );
-
+    if(nuevasPeticiones.length===0){
+        console.log("✅ Todas las series fueron cargadas desde caché");
         return;
-
     }
 
-
-    console.log(
-        `🔄 ${nuevasPeticiones.length} series nuevas necesitan TMDB`
-    );
-
+    console.log(`🔄 ${nuevasPeticiones.length} series nuevas necesitan TMDB`);
 
     const TAMANO_GRUPO = 10;
 
+    for(let i=0;i<nuevasPeticiones.length;i+=TAMANO_GRUPO){
 
-    for(
-        let i = 0;
-        i < nuevasPeticiones.length;
-        i += TAMANO_GRUPO
-    ){
-
-        const grupo =
-            nuevasPeticiones.slice(
-                i,
-                i + TAMANO_GRUPO
-            );
-
+        const grupo = nuevasPeticiones.slice(i,i+TAMANO_GRUPO);
 
         await Promise.all(
-
             grupo.map(async item => {
 
-                const {
-                    tarjeta,
-                    id,
-                    tipo,
-                    cacheId
-                } = item;
+                const {tarjeta,id,tipo,cacheId} = item;
 
-
-                const url =
-                    `${TMDB}/${tipo}/${id}?api_key=${API_KEY}&language=es-ES`;
-
+                const url = `${TMDB}/${tipo}/${id}?api_key=${API_KEY}&language=es-ES`;
 
                 try{
 
-                    const respuesta =
-                        await fetch(url);
-
+                    const respuesta = await fetch(url);
 
                     if(!respuesta.ok){
-
-                        throw new Error(
-                            `TMDB HTTP ${respuesta.status}`
-                        );
-
+                        throw new Error(`TMDB HTTP ${respuesta.status}`);
                     }
 
-
-                    const datos =
-                        await respuesta.json();
+                    const datos = await respuesta.json();
 
                     cache[cacheId] = {
-
-                        timestamp: Date.now(),
-
-                        data: datos
-
+                        timestamp:Date.now(),
+                        data:datos
                     };
 
-                    aplicarDatosTMDB(
-                        tarjeta,
-                        datos
-                    );
-
+                    aplicarDatosTMDB(tarjeta,datos);
 
                 }catch(error){
 
-                    console.log(
-                        `❌ Error TMDB ${id}:`,
-                        error
-                    );
+                    console.log(`❌ Error TMDB ${id}:`,error);
 
                 }
 
             })
-
         );
-
 
         guardarCache(cache);
 
     }
 
-
     console.log("✅ Carga TMDB finalizada");
 
 }
 
-
 /* ================= APLICAR DATOS ================= */
 
-function aplicarDatosTMDB(tarjeta, datos){
+function aplicarDatosTMDB(tarjeta,datos){
 
     if(!datos) return;
 
-    const tituloManual =
-        tarjeta.dataset.nombre?.trim();
+    const tituloManual = tarjeta.dataset.nombre?.trim();
 
-    const titulo =
-        tituloManual ||
-        datos.title ||
-        datos.name ||
-        "Sin título";
+    const titulo = tituloManual || datos.title || datos.name || "Sin título";
 
     tarjeta.dataset.nombre = titulo;
 
-    const tituloMostrar =
-        titulo.length > 30
-            ? titulo.substring(0,30).trim() + "..."
-            : titulo;
+    const tituloMostrar = titulo.length>30
+        ? titulo.substring(0,30).trim()+"..."
+        : titulo;
 
-    const tituloElemento =
-        tarjeta.querySelector(".titulo-serie");
+    const tituloElemento = tarjeta.querySelector(".titulo-serie");
 
     if(tituloElemento){
         tituloElemento.textContent = tituloMostrar;
     }
-
 
     /* ================= POSTER ================= */
 
@@ -1551,55 +1564,44 @@ function aplicarDatosTMDB(tarjeta, datos){
 
     if(!img) return;
 
-    const posterManual =
-        tarjeta.dataset.poster?.trim();
+    const posterManual = tarjeta.dataset.poster?.trim();
 
-    const posterTMDB =
-        datos.poster_path
-            ? IMG + datos.poster_path
-            : "";
+    const posterTMDB = datos.poster_path
+        ? IMG+datos.poster_path
+        : "";
 
-    const posterURL =
-        posterManual || posterTMDB;
+    const posterURL = posterManual || posterTMDB;
 
     if(!posterURL){
+
         img.removeAttribute("src");
         delete img.dataset.src;
         img.classList.remove("loaded");
         return;
+
     }
 
     const posicion = series.indexOf(tarjeta);
 
-
-    /* ================= PRIMERAS 50 ================= */
-
-    if(posicion < 50){
+    if(posicion<50){
 
         img.loading = "eager";
         img.decoding = "async";
-
-        cargarPosterConAnimacion(img, posterURL);
-
+        cargarPosterConAnimacion(img,posterURL);
         return;
+
     }
-
-
-    /* ================= RESTO ================= */
 
     img.loading = "lazy";
     img.decoding = "async";
-
     img.dataset.src = posterURL;
-
     cargarImagenLazy(img);
 
 }
 
-
 /* ================= CARGA DE POSTERS ================= */
 
-function cargarPosterConAnimacion(img, url){
+function cargarPosterConAnimacion(img,url){
 
     if(!img || !url) return;
 
@@ -1611,7 +1613,7 @@ function cargarPosterConAnimacion(img, url){
 
         img.src = url;
 
-        requestAnimationFrame(() => {
+        requestAnimationFrame(()=>{
             img.classList.add("loaded");
         });
 
@@ -1621,16 +1623,13 @@ function cargarPosterConAnimacion(img, url){
 
         img.removeAttribute("src");
         img.classList.remove("loaded");
-
-        img.style.backgroundImage =
-            `url("${PLACEHOLDER}")`;
+        img.style.backgroundImage = `url("${PLACEHOLDER}")`;
 
     };
 
     nuevaImagen.src = url;
 
 }
-
 
 /* ================= LAZY LOAD ================= */
 
@@ -1640,36 +1639,29 @@ function cargarImagenLazy(img){
 
     if("IntersectionObserver" in window){
 
-        const observer =
-            new IntersectionObserver(
-                entries => {
+        const observer = new IntersectionObserver(
+            entries => {
 
-                    entries.forEach(entry => {
+                entries.forEach(entry => {
 
-                        if(!entry.isIntersecting) return;
+                    if(!entry.isIntersecting) return;
 
-                        const imagen = entry.target;
+                    const imagen = entry.target;
 
-                        if(imagen.dataset.src){
+                    if(imagen.dataset.src){
 
-                            cargarPosterConAnimacion(
-                                imagen,
-                                imagen.dataset.src
-                            );
+                        cargarPosterConAnimacion(imagen,imagen.dataset.src);
+                        delete imagen.dataset.src;
 
-                            delete imagen.dataset.src;
+                    }
 
-                        }
+                    observer.unobserve(imagen);
 
-                        observer.unobserve(imagen);
+                });
 
-                    });
-
-                },
-                {
-                    rootMargin: "300px"
-                }
-            );
+            },
+            {rootMargin:"300px"}
+        );
 
         observer.observe(img);
 
@@ -1677,11 +1669,7 @@ function cargarImagenLazy(img){
 
         if(img.dataset.src){
 
-            cargarPosterConAnimacion(
-                img,
-                img.dataset.src
-            );
-
+            cargarPosterConAnimacion(img,img.dataset.src);
             delete img.dataset.src;
 
         }
@@ -1690,17 +1678,15 @@ function cargarImagenLazy(img){
 
 }
 
-
 /* ================= LOADING ================= */
 
-function showLoading() {
+function showLoading(){
     loading.classList.remove("hide");
 }
 
-function hideLoading() {
+function hideLoading(){
     loading.classList.add("hide");
 }
-
 
 /* ================= CONFIGURACIÓN DE FILTROS ================= */
 
@@ -1708,49 +1694,69 @@ const LIMITE_INICIAL = 250;
 
 let modoInicial = true;
 let filtroLetraActiva = '';
+let filtroTipoActivo = 'todos';
 let ordenActual = '';
 
+/* ================= FILTRO POR TIPO ================= */
+
+const botonesTipo = document.querySelectorAll('.filtro-tipo button');
+
+botonesTipo.forEach(btn => {
+
+    btn.addEventListener('click',()=>{
+
+        modoInicial = false;
+        filtroTipoActivo = btn.dataset.tipo;
+
+        botonesTipo.forEach(b=>{
+            b.classList.remove('activo');
+        });
+
+        btn.classList.add('activo');
+
+        aplicarFiltros();
+
+    });
+
+});
 
 /* ================= FILTRO A-Z ================= */
 
-const letras = ['#', ...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')];
+const letras = ['#',...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')];
 
-letras.forEach(letra => {
+letras.forEach(letra=>{
 
-  const btn = document.createElement('button');
+    const btn = document.createElement('button');
 
-  btn.textContent = letra;
-  btn.dataset.letra = letra;
+    btn.textContent = letra;
+    btn.dataset.letra = letra;
 
-  btn.addEventListener('click', () => {
+    btn.addEventListener('click',()=>{
 
-    modoInicial = false;
-    filtroLetraActiva = letra;
+        modoInicial = false;
+        filtroLetraActiva = letra;
 
-    document.querySelectorAll('.filtro-letras button')
-      .forEach(b => b.classList.remove('activa'));
+        document.querySelectorAll('.filtro-letras button')
+            .forEach(b=>b.classList.remove('activa'));
 
-    btn.classList.add('activa');
+        btn.classList.add('activa');
 
-    aplicarFiltros();
+        aplicarFiltros();
 
-  });
+    });
 
-  filtroLetras.appendChild(btn);
+    filtroLetras.appendChild(btn);
 
 });
-
 
 /* ================= BUSCADOR ================= */
 
-inputBusqueda.addEventListener("input", () => {
+inputBusqueda.addEventListener("input",()=>{
 
-  modoInicial = false;
-
-  aplicarFiltros();
+    modoInicial = false;
+    aplicarFiltros();
 
 });
-
 
 /* ================= ORDEN ================= */
 
@@ -1758,132 +1764,135 @@ const btnAsc = document.getElementById('ordenAsc');
 const btnDesc = document.getElementById('ordenDesc');
 const btnReset = document.getElementById('btnReset');
 
+btnAsc.addEventListener('click',()=>{
 
-btnAsc.addEventListener('click', () => {
+    modoInicial = false;
+    ordenActual = 'asc';
 
-  modoInicial = false;
+    btnAsc.classList.add('activo');
+    btnDesc.classList.remove('activo');
 
-  ordenActual = 'asc';
-
-  btnAsc.classList.add('activo');
-  btnDesc.classList.remove('activo');
-
-  aplicarFiltros();
+    aplicarFiltros();
 
 });
 
+btnDesc.addEventListener('click',()=>{
 
-btnDesc.addEventListener('click', () => {
+    modoInicial = false;
+    ordenActual = 'desc';
 
-  modoInicial = false;
+    btnDesc.classList.add('activo');
+    btnAsc.classList.remove('activo');
 
-  ordenActual = 'desc';
-
-  btnDesc.classList.add('activo');
-  btnAsc.classList.remove('activo');
-
-  aplicarFiltros();
+    aplicarFiltros();
 
 });
-
 
 /* ================= RESET ================= */
 
-btnReset.addEventListener('click', () => {
+btnReset.addEventListener('click',()=>{
 
-  modoInicial = true;
+    modoInicial = true;
 
-  filtroLetraActiva = '';
-  ordenActual = '';
+    filtroLetraActiva = '';
+    filtroTipoActivo = 'todos';
+    ordenActual = '';
 
-  inputBusqueda.value = '';
+    inputBusqueda.value = '';
 
-  document.querySelectorAll('.filtro-letras button')
-    .forEach(b => b.classList.remove('activa'));
+    document.querySelectorAll('.filtro-letras button')
+        .forEach(b=>b.classList.remove('activa'));
 
-  btnAsc.classList.remove('activo');
-  btnDesc.classList.remove('activo');
+    botonesTipo.forEach(b=>{
 
-  aplicarFiltros();
+        b.classList.remove('activo');
+
+        if(b.dataset.tipo==='todos'){
+            b.classList.add('activo');
+        }
+
+    });
+
+    btnAsc.classList.remove('activo');
+    btnDesc.classList.remove('activo');
+
+    aplicarFiltros();
 
 });
 
-
 /* ================= FUNCIÓN PRINCIPAL ================= */
 
-function aplicarFiltros() {
+function aplicarFiltros(){
 
-  const texto = inputBusqueda.value.toLowerCase();
+    const texto = inputBusqueda.value.toLowerCase();
 
-  let visibles = 0;
+    let visibles = 0;
+    let lista = [...series];
 
-  let lista = [...series];
+    /* ================= ORDENAR ================= */
 
+    if(ordenActual==='asc'){
 
-  /* ================= ORDENAR ================= */
-
-  if (ordenActual === 'asc') {
-
-    lista.sort((a, b) =>
-      a.dataset.nombre.localeCompare(b.dataset.nombre)
-    );
-
-  }
-
-  if (ordenActual === 'desc') {
-
-    lista.sort((a, b) =>
-      b.dataset.nombre.localeCompare(a.dataset.nombre)
-    );
-
-  }
-
-
-  catalogo.innerHTML = '';
-
-
-  lista.forEach(serie => {
-
-    const nombre = serie.dataset.nombre;
-
-    const nombreLower = nombre.toLowerCase();
-
-    const letraInicial =
-      nombre.trim().charAt(0).toUpperCase();
-
-
-    const coincideBusqueda =
-      nombreLower.includes(texto);
-
-    const coincideLetra =
-      filtroLetraActiva === '' ||
-      (
-        filtroLetraActiva === '#'
-          ? !/[A-Z]/.test(letraInicial)
-          : letraInicial === filtroLetraActiva
-      );
-
-
-    if (coincideBusqueda && coincideLetra) {
-
-      if (modoInicial && visibles >= LIMITE_INICIAL) return;
-
-      serie.style.display = "flex";
-
-      catalogo.appendChild(serie);
-
-      visibles++;
+        lista.sort((a,b)=>
+            a.dataset.nombre.localeCompare(b.dataset.nombre)
+        );
 
     }
 
-  });
+    if(ordenActual==='desc'){
 
+        lista.sort((a,b)=>
+            b.dataset.nombre.localeCompare(a.dataset.nombre)
+        );
 
-  mensajeVacio.style.display =
-    visibles === 0 ? "block" : "none";
+    }
+
+    catalogo.innerHTML = '';
+
+    lista.forEach(serie=>{
+
+        const nombre = serie.dataset.nombre;
+        const nombreLower = nombre.toLowerCase();
+
+        const letraInicial = nombre.trim().charAt(0).toUpperCase();
+
+        /* ================= BÚSQUEDA ================= */
+
+        const coincideBusqueda = nombreLower.includes(texto);
+
+        /* ================= LETRA ================= */
+
+        const coincideLetra =
+            filtroLetraActiva==='' ||
+            (
+                filtroLetraActiva==='#'
+                    ? !/[A-Z]/.test(letraInicial)
+                    : letraInicial===filtroLetraActiva
+            );
+
+        /* ================= TIPO ================= */
+
+        const coincideTipo =
+            filtroTipoActivo==='todos' ||
+            serie.dataset.tipo===filtroTipoActivo;
+
+        /* ================= RESULTADOS ================= */
+
+        if(coincideBusqueda && coincideLetra && coincideTipo){
+
+            if(modoInicial && visibles>=LIMITE_INICIAL) return;
+
+            serie.style.display = "flex";
+            catalogo.appendChild(serie);
+            visibles++;
+
+        }
+
+    });
+
+    mensajeVacio.style.display = visibles===0 ? "block" : "none";
 
 }
-
 
 /* ================= CARGA INICIAL ================= */
 
@@ -1910,50 +1919,42 @@ const toast = document.getElementById("toast");
 
 let wasOffline = false;
 
+function showToast(message){
 
-function showToast(message) {
+    toast.textContent = message;
+    toast.classList.add("show");
 
-  toast.textContent = message;
-
-  toast.classList.add("show");
-
-  setTimeout(() => {
-
-    toast.classList.remove("show");
-
-  }, 3000);
+    setTimeout(()=>{
+        toast.classList.remove("show");
+    },3000);
 
 }
 
+function updateConnectionStatus(){
 
-function updateConnectionStatus() {
+    if(!navigator.onLine){
 
-  if (!navigator.onLine) {
+        modal.classList.add("active");
+        wasOffline = true;
 
-    modal.classList.add("active");
+    }else{
 
-    wasOffline = true;
+        modal.classList.remove("active");
 
-  } else {
+        if(wasOffline){
 
-    modal.classList.remove("active");
+            showToast("✅ ¡Conexión restaurada!");
+            wasOffline = false;
 
-    if (wasOffline) {
-
-      showToast("✅ ¡Conexión restaurada!");
-
-      wasOffline = false;
+        }
 
     }
 
-  }
-
 }
 
-
-window.addEventListener("load", updateConnectionStatus);
-window.addEventListener("offline", updateConnectionStatus);
-window.addEventListener("online", updateConnectionStatus);
+window.addEventListener("load",updateConnectionStatus);
+window.addEventListener("offline",updateConnectionStatus);
+window.addEventListener("online",updateConnectionStatus);
 
 </script>
 
@@ -1961,17 +1962,12 @@ window.addEventListener("online", updateConnectionStatus);
 
 /* ================= BLOQUEOS ================= */
 
-document.addEventListener("dragstart", function(event) {
-
-  event.preventDefault();
-
+document.addEventListener("dragstart",function(event){
+    event.preventDefault();
 });
 
-
-document.addEventListener("selectstart", function(event) {
-
-  event.preventDefault();
-
+document.addEventListener("selectstart",function(event){
+    event.preventDefault();
 });
 
 </script>
