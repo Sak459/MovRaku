@@ -1,0 +1,1463 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ver más</title>
+
+<style>
+:root{
+  --bg:#080808;
+  --surface:#141414;
+  --card:#191919;
+  --accent:#ff3c78;
+  --text:#fff;
+  --muted:#999;
+  --border:#292929;
+  --shadow:0 8px 25px rgba(0,0,0,.35);
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  -webkit-tap-highlight-color:transparent;
+  -webkit-touch-callout:none;
+}
+
+html{scroll-behavior:smooth;}
+
+body{
+  font-family:'Segoe UI',Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  overflow-x:hidden;
+  user-select:none;
+  -webkit-user-select:none;
+  -moz-user-select:none;
+  -ms-user-select:none;
+}
+
+img{
+  -webkit-user-drag:none;
+  user-drag:none;
+  pointer-events:none;
+}
+
+/* ================= HEADER ================= */
+
+header{
+  position:relative;
+  width:100%;
+  padding:28px 18px 23px;
+  background:
+    radial-gradient(ellipse at top,rgba(255,60,120,.13),transparent 65%),
+    #0b0b0b;
+  border-bottom:1px solid rgba(255,255,255,.06);
+}
+
+.header-content{
+  max-width:1050px;
+  margin:auto;
+}
+
+.header-title h1{
+  font-size:1.65rem;
+  font-weight:900;
+  letter-spacing:.3px;
+}
+
+.header-title h1 span{
+  color:var(--accent);
+}
+
+.header-title p{
+  margin-top:7px;
+  font-size:.83rem;
+  color:var(--muted);
+}
+
+/* ================= CATÁLOGO ================= */
+
+.catalog-section{
+  max-width:1050px;
+  margin:0 auto;
+  padding:25px 16px 45px;
+}
+
+.catalog-heading{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:18px;
+}
+
+.catalog-heading h2{
+  font-size:1.05rem;
+  font-weight:850;
+}
+
+.catalog-heading h2 span{
+  color:var(--accent);
+  margin-right:7px;
+}
+
+.catalog-label{
+  color:var(--muted);
+  font-size:.72rem;
+}
+
+/* ================= GRID ================= */
+
+.catalogo{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:10px 8px;
+  width:100%;
+}
+
+/* ================= TARJETAS ================= */
+
+.serie{
+  min-width:0;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  background:var(--card);
+  border:1px solid rgba(255,255,255,.055);
+  border-radius:12px;
+  box-shadow:var(--shadow);
+  transition:transform .2s,border-color .2s;
+}
+
+.serie:active{
+  transform:scale(.97);
+}
+
+.poster{
+  width:100%;
+  overflow:hidden;
+  position:relative;
+  background:#171717;
+}
+
+.poster a{
+  display:block;
+  width:100%;
+  aspect-ratio:2 / 3;
+  overflow:hidden;
+}
+
+.poster img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  background-color:#171717;
+  background-image:url("https://appassets.androidplatform.net/assets/images/placeholder.jpeg");
+  background-position:center;
+  background-size:cover;
+  background-repeat:no-repeat;
+  opacity:0;
+  transition:opacity .4s ease;
+}
+
+.poster img.loaded{
+  opacity:1;
+}
+
+/* ================= TÍTULO ================= */
+
+.titulo-serie{
+  min-height:39px;
+  padding:8px 5px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  background:#1b1b1b;
+  color:#eee;
+  font-size:.65rem;
+  font-weight:750;
+  line-height:1.35;
+  letter-spacing:.25px;
+  text-transform:uppercase;
+  overflow-wrap:anywhere;
+}
+
+/* ================= SIN RESULTADOS ================= */
+
+#mensaje-vacio{
+  display:none;
+  padding:55px 20px;
+  text-align:center;
+  color:#aaa;
+  font-size:.95rem;
+  line-height:1.6;
+}
+
+#mensaje-vacio::before{
+  content:"⌕";
+  display:block;
+  margin-bottom:10px;
+  color:var(--accent);
+  font-size:3rem;
+  font-weight:300;
+}
+
+/* ================= MODAL ================= */
+
+.modal-overlay{
+  position:fixed;
+  inset:0;
+  z-index:9999;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+  background:rgba(0,0,0,.88);
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .3s;
+}
+
+.modal-overlay.active{
+  opacity:1;
+  pointer-events:auto;
+}
+
+.modal{
+  width:100%;
+  max-width:350px;
+  padding:28px;
+  background:#191919;
+  border:1px solid #333;
+  border-radius:18px;
+  text-align:center;
+  box-shadow:0 15px 40px rgba(0,0,0,.5);
+  transform:translateY(20px);
+  opacity:0;
+  transition:.3s;
+}
+
+.modal-overlay.active .modal{
+  transform:translateY(0);
+  opacity:1;
+}
+
+.modal h2{
+  margin:0;
+  color:var(--accent);
+  font-size:1.3rem;
+}
+
+.modal p{
+  margin:15px 0;
+  color:#bbb;
+  font-size:.9rem;
+  line-height:1.5;
+}
+
+.modal ul{
+  padding-left:20px;
+  text-align:left;
+  color:#999;
+  font-size:.82rem;
+  line-height:1.8;
+}
+
+.modal button{
+  width:100%;
+  margin-top:18px;
+  padding:12px;
+  border:0;
+  border-radius:10px;
+  background:var(--accent);
+  color:white;
+  font-weight:700;
+  opacity:.8;
+}
+
+/* ================= TOAST ================= */
+
+.toast{
+  position:fixed;
+  z-index:10000;
+  bottom:22px;
+  left:50%;
+  transform:translate(-50%,15px);
+  width:max-content;
+  max-width:90%;
+  padding:12px 20px;
+  border-radius:12px;
+  background:#28a745;
+  color:white;
+  font-size:.85rem;
+  font-weight:600;
+  text-align:center;
+  opacity:0;
+  pointer-events:none;
+  visibility:hidden;
+  transition:.3s;
+}
+
+.toast.show{
+  opacity:1;
+  visibility:visible;
+  transform:translate(-50%,0);
+}
+
+/* ================= LOADER ================= */
+
+#loading{
+  position:fixed;
+  inset:0;
+  background:#080808;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  z-index:99999;
+  transition:opacity .35s ease;
+}
+
+#loading.hide{
+  opacity:0;
+  pointer-events:none;
+}
+
+.loader{
+  width:65px;
+  height:65px;
+  border:4px solid rgba(255,255,255,.12);
+  border-top:4px solid var(--accent);
+  border-radius:50%;
+  animation:girar .8s linear infinite;
+}
+
+@keyframes girar{
+  to{transform:rotate(360deg);}
+}
+
+/* ================= TABLET ================= */
+
+@media(min-width:600px){
+
+  header{
+    padding:32px 28px 26px;
+  }
+
+  .header-title h1{
+    font-size:1.9rem;
+  }
+
+  .catalog-section{
+    padding:30px 25px 45px;
+  }
+
+  .catalogo{
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:17px;
+  }
+
+  .titulo-serie{
+    font-size:.72rem;
+    min-height:43px;
+  }
+}
+
+/* ================= PC ================= */
+
+@media(min-width:850px){
+
+  .catalogo{
+    grid-template-columns:repeat(5,minmax(0,1fr));
+    gap:19px;
+  }
+
+  .serie:hover{
+    transform:translateY(-4px);
+    border-color:rgba(255,60,120,.4);
+  }
+
+  .titulo-serie{
+    font-size:.75rem;
+  }
+}
+
+/* ================= MOVILES PEQUEÑOS ================= */
+
+@media(max-width:370px){
+
+  header{
+    padding:23px 12px 20px;
+  }
+
+  .catalog-section{
+    padding:18px 10px 35px;
+  }
+
+  .catalogo{
+    gap:10px 8px;
+  }
+
+  .titulo-serie{
+    font-size:.58rem;
+    padding:7px 3px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================= LOADER ================= -->
+
+<div id="loading">
+  <div class="loader"></div>
+</div>
+
+<!-- ================= HEADER ================= -->
+
+<header>
+  <div class="header-content">
+
+    <div class="header-title">
+      <h1>Explorar <span>Peliculas</span></h1>
+    </div>
+
+  </div>
+</header>
+
+<!-- ================= CATÁLOGO ================= -->
+
+<main class="catalog-section">
+
+  <div class="catalog-heading">
+    <h2><span>▌</span>Catálogo Completo</h2>
+    <div class="catalog-label"></div>
+  </div>
+
+  <div id="mensaje-vacio">No se encontraron series.</div>
+
+  <div class="catalogo" id="catalogo">
+
+<div class="serie"
+     data-id="1226863"
+     data-tipo="movie"
+     data-nombre="Super Mario Galaxy la película"
+     data-poster="">
+    <div class="poster">
+        <a href="Movies/Mov001.html">
+            <img decoding="async" alt="">
+        </a>
+    </div>
+    <div class="titulo-serie"></div>
+  </div>
+  
+  <div class="serie"
+     data-id="569094"
+     data-tipo="movie"
+     data-nombre="Spider-Man: A través del Spider-Verso"
+     data-poster="https://image.tmdb.org/t/p/w500/iacLPcp2o2pClRToPjNAZjGhxAK.jpg">
+    <div class="poster">
+        <a href="Movies/Mov002.html">
+            <img decoding="async" alt="">
+        </a>
+    </div>
+    <div class="titulo-serie"></div>
+  </div>
+  
+  <div class="serie"
+     data-id="803796"
+     data-tipo="movie"
+     data-nombre="KPop Demon Hunters"
+     data-poster="https://image.tmdb.org/t/p/w500/zT7Lhw3BhJbMkRqm9Zlx2YGMsY0.jpg">
+    <div class="poster">
+        <a href="Movies/Mov003.html">
+            <img decoding="async" alt="">
+        </a>
+    </div>
+    <div class="titulo-serie"></div>
+  </div>
+  
+  <div class="serie"
+     data-id="1273221"
+     data-tipo="movie"
+     data-nombre="Scary Movie (2026)"
+     data-poster="">
+    <div class="poster">
+        <a href="Movies/Mov004.html">
+            <img decoding="async" alt="">
+        </a>
+    </div>
+    <div class="titulo-serie"></div>
+  </div>
+  
+  <div class="serie"
+     data-id="1202033"
+     data-tipo="movie"
+     data-nombre="Enola Holmes 3">
+    <div class="poster">
+        <a href="Movies/Mov005.html">
+            <img decoding="async" alt="">
+        </a>
+    </div>
+    <div class="titulo-serie"></div>
+  </div>
+  
+  <div class="serie"
+     data-id="447365"
+     data-tipo="movie"
+     data-nombre="Guardianes de la Galaxia: Volumen 3">
+    <div class="poster">
+        <a href="Movies/Mov006.html">
+            <img decoding="async" alt="">
+        </a>
+    </div>
+    <div class="titulo-serie"></div>
+  </div>
+  
+  <div class="serie"
+     data-id="301528"
+     data-tipo="movie"
+     data-nombre="Toy Story 4">
+    <div class="poster">
+        <a href="Movies/Mov007.html">
+            <img decoding="async" alt="">
+        </a>
+    </div>
+    <div class="titulo-serie"></div>
+  </div>
+  
+  <div class="serie"
+     data-id="1242898"
+     data-tipo="movie"
+     data-nombre="Depredador: Tierras salvajes">
+    <div class="poster">
+        <a href="Movies/Mov008.html">
+            <img decoding="async" alt="">
+        </a>
+    </div>
+    <div class="titulo-serie"></div>
+  </div>
+  
+  <div class="serie"
+     data-id="10191"
+     data-tipo="movie"
+     data-nombre="Cómo Entrenar A Tu Dragón"
+     data-poster="">
+    <div class="poster">
+        <a href="Movies/Mov009.html">
+            <img decoding="async" alt="">
+        </a>
+    </div>
+    <div class="titulo-serie"></div>
+  </div>
+  
+  <div class="serie"
+     data-id="82702"
+     data-tipo="movie"
+     data-nombre="Cómo Entrenar A Tu Dragón 2"
+     data-poster="">
+    <div class="poster">
+        <a href="Movies/Mov010.html">
+            <img decoding="async" alt="">
+        </a>
+    </div>
+    <div class="titulo-serie"></div>
+  </div>
+  
+  <div class="serie"
+     data-id="166428"
+     data-tipo="movie"
+     data-nombre="Cómo Entrenar A Tu Dragón 3">
+    <div class="poster">
+        <a href="Movies/Mov011.html">
+            <img decoding="async" alt="">
+        </a>
+    </div>
+    <div class="titulo-serie"></div>
+  </div>
+  
+  <div class="serie"
+     data-id="1087192"
+     data-tipo="movie"
+     data-nombre="Cómo Entrenar A Tu Dragón (2025)"
+     data-poster="">
+    <div class="poster">
+        <a href="Movies/Mov012.html">
+            <img decoding="async" alt="">
+        </a>
+    </div>
+    <div class="titulo-serie"></div>
+  </div>
+  
+  <div class="serie"
+     data-id="638507"
+     data-tipo="movie"
+     data-nombre="Cómo Entrenar A Tu Dragón Vuelta a Casa"
+     data-poster="">
+    <div class="poster">
+        <a href="Movies/Mov013.html">
+            <img decoding="async" alt="">
+        </a>
+    </div>
+    <div class="titulo-serie"></div>
+  </div>
+  
+  <div class="serie"
+     data-id="931285"
+     data-tipo="movie"
+     data-nombre="Mortal Kombat II"
+     data-poster="">
+    <div class="poster">
+        <a href="Movies/Mov014.html">
+            <img decoding="async" alt="">
+        </a>
+    </div>
+    <div class="titulo-serie"></div>
+  </div>
+  
+  <div class="serie"
+     data-id="324857"
+     data-tipo="movie"
+     data-nombre="Spider-Man: Un Nuevo Universo"
+     data-poster="">
+    <div class="poster">
+        <a href="Movies/Mov015.html">
+            <img decoding="async" alt="">
+        </a>
+    </div>
+    <div class="titulo-serie"></div>
+  </div>
+  
+  <div class="serie"
+     data-id="263115"
+     data-tipo="movie"
+     data-nombre="Logan"
+     data-poster="">
+    <div class="poster">
+        <a href="Movies/Mov016.html">
+            <img decoding="async" alt="">
+        </a>
+    </div>
+    <div class="titulo-serie"></div>
+  </div>
+  
+  <div class="serie"
+     data-id="945961"
+     data-tipo="movie"
+     data-nombre="Alien: Romulus"
+     data-poster="">
+    <div class="poster">
+        <a href="Movies/Mov017.html">
+            <img decoding="async" alt="">
+        </a>
+    </div>
+    <div class="titulo-serie"></div>
+  </div>
+  
+  <div class="serie"
+     data-id="100402"
+     data-tipo="movie"
+     data-nombre="Capitán América y el Soldado del Invierno"
+     data-poster="">
+    <div class="poster">
+        <a href="Movies/Mov018.html">
+            <img decoding="async" alt="">
+        </a>
+    </div>
+    <div class="titulo-serie"></div>
+  </div>
+  
+  <div class="serie"
+     data-id="98"
+     data-tipo="movie"
+     data-nombre="Gladiator"
+     data-poster="">
+    <div class="poster">
+        <a href="Movies/Mov019.html">
+            <img decoding="async" alt="">
+        </a>
+    </div>
+    <div class="titulo-serie"></div>
+  </div>
+  
+  <div class="serie"
+     data-id="335984"
+     data-tipo="movie"
+     data-nombre=""
+     data-poster="">
+    <div class="poster">
+        <a href="Movies/Mov020.html">
+            <img decoding="async" alt="">
+        </a>
+    </div>
+    <div class="titulo-serie"></div>
+  </div>
+  
+  <div class="serie"
+     data-id="447332"
+     data-tipo="movie"
+     data-nombre="Un Lugar En Silencio"
+     data-poster="https://image.tmdb.org/t/p/w500/up1Awcd25rJHDy267K1IYNSslne.jpg">
+    <div class="poster">
+        <a href="Movies/Mov021.html">
+            <img decoding="async" alt="">
+        </a>
+    </div>
+    <div class="titulo-serie"></div>
+  </div>
+  
+  <div class="serie"
+     data-id="447332"
+     data-tipo="movie"
+     data-nombre="Un lugar en silencio: Parte II"
+     data-poster="https://image.tmdb.org/t/p/w500/t0Ldrbhd1hwMYJ8KrkORPZl5Sbv.jpg">
+    <div class="poster">
+        <a href="Movies/Mov022.html">
+            <img decoding="async" alt="">
+        </a>
+    </div>
+    <div class="titulo-serie"></div>
+  </div>
+  
+  <div class="serie"
+     data-id="1159559"
+     data-tipo="movie"
+     data-nombre=""
+     data-poster="">
+    <div class="poster">
+        <a href="Movies/Mov023.html">
+            <img decoding="async" alt="">
+        </a>
+    </div>
+    <div class="titulo-serie"></div>
+  </div>
+  
+  <div class="serie"
+     data-id="58574"
+     data-tipo="movie"
+     data-nombre=""
+     data-poster="">
+    <div class="poster">
+        <a href="Movies/Mov024.html">
+            <img decoding="async" alt="">
+        </a>
+    </div>
+    <div class="titulo-serie"></div>
+  </div>
+  
+  <div class="serie"
+     data-id="44115"
+     data-tipo="movie"
+     data-nombre=""
+     data-poster="">
+    <div class="poster">
+        <a href="Movies/Mov025.html">
+            <img decoding="async" alt="">
+        </a>
+    </div>
+    <div class="titulo-serie"></div>
+  </div>
+  
+  <div class="serie"
+     data-id="533535"
+     data-tipo="movie"
+     data-nombre="Deadpool & Wolverine"
+     data-poster="https://image.tmdb.org/t/p/w500/6aY3OzCIdxoBMYdiH5s17rWFFFA.jpg">
+    <div class="poster">
+        <a href="Movies/Mov026.html">
+            <img decoding="async" alt="">
+        </a>
+    </div>
+    <div class="titulo-serie"></div>
+  </div>
+  
+  <div class="serie"
+     data-id="1895"
+     data-tipo="movie"
+     data-nombre=""
+     data-poster="">
+    <div class="poster">
+        <a href="Movies/Mov027.html">
+            <img decoding="async" alt="">
+        </a>
+    </div>
+    <div class="titulo-serie"></div>
+  </div>
+  
+  <div class="serie"
+     data-id="58"
+     data-tipo="movie"
+     data-nombre=""
+     data-poster="">
+    <div class="poster">
+        <a href="Movies/Mov028.html">
+            <img decoding="async" alt="">
+        </a>
+    </div>
+    <div class="titulo-serie"></div>
+  </div>
+  
+  <div class="serie"
+     data-id="37135"
+     data-tipo="movie"
+     data-nombre=""
+     data-poster="">
+    <div class="poster">
+        <a href="Movies/Mov029.html">
+            <img decoding="async" alt="">
+        </a>
+    </div>
+    <div class="titulo-serie"></div>
+  </div>
+  
+  <div class="serie"
+     data-id="49026"
+     data-tipo="movie"
+     data-nombre="Batman: El caballero de la noche asciende"
+     data-poster="https://image.tmdb.org/t/p/w500/uG4D95vfcZ3SQc7AMpvQCy2kfCT.jpg">
+    <div class="poster">
+        <a href="Movies/Mov030.html">
+            <img decoding="async" alt="">
+        </a>
+    </div>
+    <div class="titulo-serie"></div>
+  </div>
+  
+  <div class="serie"
+     data-id="597"
+     data-tipo="movie"
+     data-nombre=""
+     data-poster="">
+    <div class="poster">
+        <a href="Movies/Mov031.html">
+            <img decoding="async" alt="">
+        </a>
+    </div>
+    <div class="titulo-serie"></div>
+  </div>
+  
+  <div class="serie"
+     data-id="1579"
+     data-tipo="movie"
+     data-nombre=""
+     data-poster="">
+    <div class="poster">
+        <a href="Movies/Mov032.html">
+            <img decoding="async" alt="">
+        </a>
+    </div>
+    <div class="titulo-serie"></div>
+  </div>
+  
+  <div class="serie"
+     data-id="395"
+     data-tipo="movie"
+     data-nombre=""
+     data-poster="">
+    <div class="poster">
+        <a href="Movies/Mov033.html">
+            <img decoding="async" alt="">
+        </a>
+    </div>
+    <div class="titulo-serie"></div>
+  </div>
+  
+  <div class="serie"
+     data-id="502356"
+     data-tipo="movie"
+     data-nombre=""
+     data-poster="">
+    <div class="poster">
+        <a href="Movies/Mov034.html">
+            <img decoding="async" alt="">
+        </a>
+    </div>
+    <div class="titulo-serie"></div>
+  </div>
+  
+  <div class="serie"
+     data-id="1234821"
+     data-tipo="movie"
+     data-nombre=""
+     data-poster="">
+    <div class="poster">
+        <a href="Movies/Mov035.html">
+            <img decoding="async" alt="">
+        </a>
+    </div>
+    <div class="titulo-serie"></div>
+  </div>
+  
+  <div class="serie"
+     data-id="1061474"
+     data-tipo="movie"
+     data-nombre=""
+     data-poster="">
+    <div class="poster">
+        <a href="Movies/Mov036.html">
+            <img decoding="async" alt="">
+        </a>
+    </div>
+    <div class="titulo-serie"></div>
+  </div>
+  
+  <div class="serie"
+     data-id="552524"
+     data-tipo="movie"
+     data-nombre=""
+     data-poster="">
+    <div class="poster">
+        <a href="Movies/Mov037.html">
+            <img decoding="async" alt="">
+        </a>
+    </div>
+    <div class="titulo-serie"></div>
+  </div>
+  
+  <div class="serie"
+     data-id="1071585"
+     data-tipo="movie"
+     data-nombre=""
+     data-poster="">
+    <div class="poster">
+        <a href="Movies/Mov038.html">
+            <img decoding="async" alt="">
+        </a>
+    </div>
+    <div class="titulo-serie"></div>
+  </div>
+  
+  <div class="serie"
+     data-id="573435"
+     data-tipo="movie"
+     data-nombre=""
+     data-poster="">
+    <div class="poster">
+        <a href="Movies/Mov039.html">
+            <img decoding="async" alt="">
+        </a>
+    </div>
+    <div class="titulo-serie"></div>
+  </div>
+  
+  <div class="serie"
+     data-id="1011477"
+     data-tipo="movie"
+     data-nombre=""
+     data-poster="">
+    <div class="poster">
+        <a href="Movies/Mov040.html">
+            <img decoding="async" alt="">
+        </a>
+    </div>
+    <div class="titulo-serie"></div>
+  </div>
+  
+  <div class="serie"
+     data-id="555604"
+     data-tipo="movie"
+     data-nombre=""
+     data-poster="">
+    <div class="poster">
+        <a href="Movies/Mov041.html">
+            <img decoding="async" alt="">
+        </a>
+    </div>
+    <div class="titulo-serie"></div>
+  </div>
+  
+  <div class="serie"
+     data-id="969681"
+     data-tipo="movie"
+     data-nombre="Spider-Man: Un nuevo día"
+     data-poster="https://image.tmdb.org/t/p/w500/GUVYjqDLWy61q9hDYiV9M5UEJe.jpg">
+    <div class="poster">
+        <a href="Movies/Mov042.html">
+            <img decoding="async" alt="">
+        </a>
+    </div>
+    <div class="titulo-serie"></div>
+  </div>
+  
+  <div class="serie"
+     data-id="969681"
+     data-tipo="movie"
+     data-nombre="Resident Evil: Noche cero"
+     data-poster="https://image.tmdb.org/t/p/w500/ntmaNFJ7O60n45E1E6HZlXeSV5e.jpg">
+    <div class="poster">
+        <a href="Movies/Mov043.html">
+            <img decoding="async" alt="">
+        </a>
+    </div>
+    <div class="titulo-serie"></div>
+  </div>
+  
+  <div class="serie"
+     data-id="940721"
+     data-tipo="movie"
+     data-nombre="Godzilla Minus One"
+     data-poster="https://image.tmdb.org/t/p/w500/5EANtRFXIv4LND2hhsHXATpCegy.jpg">
+    <div class="poster">
+        <a href="Movies/Mov044.html">
+            <img decoding="async" alt="">
+        </a>
+    </div>
+    <div class="titulo-serie"></div>
+  </div>
+  
+  <div class="serie"
+     data-id="1368337"
+     data-tipo="movie"
+     data-nombre="La Odisea"
+     data-poster="https://image.tmdb.org/t/p/w500/sRxbUe5FB25Gde0e2FnwwSckpXb.jpg">
+    <div class="poster">
+        <a href="Movies/Mov045.html">
+            <img decoding="async" alt="">
+        </a>
+    </div>
+    <div class="titulo-serie"></div>
+  </div>
+
+ </div>
+
+</main>
+
+<!-- ================= MODAL DE CONEXIÓN ================= -->
+
+<div class="modal-overlay" id="connectionModal">
+
+  <div class="modal">
+
+    <h2>Sin conexión</h2>
+
+    <p>No se detecta acceso a Internet. Por favor verifica lo siguiente:</p>
+
+    <ul>
+      <li>Revisa tu señal Wi-Fi o datos móviles</li>
+      <li>Conecta a una red disponible</li>
+      <li>Espera unos segundos mientras se intenta reconectar</li>
+    </ul>
+
+    <button disabled>Reconectando...</button>
+
+  </div>
+
+</div>
+
+<!-- ================= TOAST ================= -->
+
+<div class="toast" id="toast">
+  ✅ ¡Conexión restaurada!
+</div>
+
+<script>
+
+/* ================= CONFIGURACIÓN ================= */
+
+const TIPO_CATALOGO = "movie";
+
+/* ================= CONFIGURACIÓN TMDB ================= */
+
+const API_KEY = "b6083b855479a79fd9acdb0a2789f126";
+const TMDB = "https://api.themoviedb.org/3";
+const IMG = "https://image.tmdb.org/t/p/w500";
+
+const catalogo = document.getElementById("catalogo");
+const mensajeVacio = document.getElementById("mensaje-vacio");
+const loading = document.getElementById("loading");
+
+const PLACEHOLDER = "https://appassets.androidplatform.net/assets/images/placeholder.jpeg";
+
+/* ================= SELECCIÓN DEL CATÁLOGO ================= */
+
+
+const todasLasTarjetas = Array.from(
+  document.querySelectorAll(".serie")
+);
+
+const series = todasLasTarjetas.filter(tarjeta =>
+  tarjeta.dataset.tipo === TIPO_CATALOGO
+);
+
+todasLasTarjetas.forEach(tarjeta => {
+
+  if(tarjeta.dataset.tipo !== TIPO_CATALOGO){
+    tarjeta.remove();
+  }
+
+});
+
+/* ================= CACHÉ TMDB ================= */
+
+const CACHE_VERSION = "v1";
+const CACHE_KEY = "rakuen_tmbd_cache_" + CACHE_VERSION;
+const CACHE_DURATION = 30 * 24 * 60 * 60 * 1000;
+
+function obtenerCache(){
+
+  try{
+    return JSON.parse(localStorage.getItem(CACHE_KEY)) || {};
+  }catch(e){
+    console.log("Error leyendo caché:",e);
+    return {};
+  }
+
+}
+
+function guardarCache(cache){
+
+  try{
+    localStorage.setItem(CACHE_KEY,JSON.stringify(cache));
+  }catch(e){
+    console.log("Error guardando caché:",e);
+  }
+
+}
+
+/* ================= CARGAR TMDB ================= */
+
+async function cargarTMDB(){
+
+  const cache = obtenerCache();
+  const nuevasPeticiones = [];
+
+  series.forEach(tarjeta => {
+
+    const id = tarjeta.dataset.id;
+    const tipo = tarjeta.dataset.tipo;
+
+    if(!id || !tipo) return;
+
+    const cacheId = `${tipo}_${id}`;
+    const almacenado = cache[cacheId];
+
+    if(
+      almacenado &&
+      almacenado.timestamp &&
+      (Date.now()-almacenado.timestamp)<CACHE_DURATION
+    ){
+
+      aplicarDatosTMDB(tarjeta,almacenado.data);
+      return;
+
+    }
+
+    nuevasPeticiones.push({
+      tarjeta,
+      id,
+      tipo,
+      cacheId
+    });
+
+  });
+
+  if(nuevasPeticiones.length===0){
+    console.log("✅ Todo el catálogo fue cargado desde caché");
+    return;
+  }
+
+  console.log(`🔄 ${nuevasPeticiones.length} elementos necesitan TMDB`);
+
+  const TAMANO_GRUPO = 10;
+
+  for(let i=0;i<nuevasPeticiones.length;i+=TAMANO_GRUPO){
+
+    const grupo = nuevasPeticiones.slice(i,i+TAMANO_GRUPO);
+
+    await Promise.all(
+      grupo.map(async item => {
+
+        const {tarjeta,id,tipo,cacheId} = item;
+
+        const url = `${TMDB}/${tipo}/${id}?api_key=${API_KEY}&language=es-ES`;
+
+        try{
+
+          const respuesta = await fetch(url);
+
+          if(!respuesta.ok){
+            throw new Error(`TMDB HTTP ${respuesta.status}`);
+          }
+
+          const datos = await respuesta.json();
+
+          cache[cacheId] = {
+            timestamp:Date.now(),
+            data:datos
+          };
+
+          aplicarDatosTMDB(tarjeta,datos);
+
+        }catch(error){
+
+          console.log(`❌ Error TMDB ${id}:`,error);
+
+        }
+
+      })
+    );
+
+    guardarCache(cache);
+
+  }
+
+  console.log("✅ Carga TMDB finalizada");
+
+}
+
+/* ================= APLICAR DATOS ================= */
+
+function aplicarDatosTMDB(tarjeta,datos){
+
+  if(!datos) return;
+
+  const tituloManual = tarjeta.dataset.nombre?.trim();
+
+  const titulo = tituloManual || datos.title || datos.name || "Sin título";
+
+  tarjeta.dataset.nombre = titulo;
+
+  const tituloMostrar = titulo.length>30
+    ? titulo.substring(0,30).trim()+"..."
+    : titulo;
+
+  const tituloElemento = tarjeta.querySelector(".titulo-serie");
+
+  if(tituloElemento){
+    tituloElemento.textContent = tituloMostrar;
+  }
+
+  /* ================= POSTER ================= */
+
+  const img = tarjeta.querySelector("img");
+
+  if(!img) return;
+
+  const posterManual = tarjeta.dataset.poster?.trim();
+
+  const posterTMDB = datos.poster_path
+    ? IMG+datos.poster_path
+    : "";
+
+  const posterURL = posterManual || posterTMDB;
+
+  if(!posterURL){
+
+    img.removeAttribute("src");
+    delete img.dataset.src;
+    img.classList.remove("loaded");
+    return;
+
+  }
+
+  const posicion = series.indexOf(tarjeta);
+
+  if(posicion<50){
+
+    img.loading = "eager";
+    img.decoding = "async";
+    cargarPosterConAnimacion(img,posterURL);
+    return;
+
+  }
+
+  img.loading = "lazy";
+  img.decoding = "async";
+  img.dataset.src = posterURL;
+  cargarImagenLazy(img);
+
+}
+
+/* ================= CARGA DE POSTERS ================= */
+
+function cargarPosterConAnimacion(img,url){
+
+  if(!img || !url) return;
+
+  img.classList.remove("loaded");
+
+  const nuevaImagen = new Image();
+
+  nuevaImagen.onload = function(){
+
+    img.src = url;
+
+    requestAnimationFrame(()=>{
+      img.classList.add("loaded");
+    });
+
+  };
+
+  nuevaImagen.onerror = function(){
+
+    img.removeAttribute("src");
+    img.classList.remove("loaded");
+    img.style.backgroundImage = `url("${PLACEHOLDER}")`;
+
+  };
+
+  nuevaImagen.src = url;
+
+}
+
+/* ================= LAZY LOAD ================= */
+
+function cargarImagenLazy(img){
+
+  if(!img) return;
+
+  if("IntersectionObserver" in window){
+
+    const observer = new IntersectionObserver(
+      entries => {
+
+        entries.forEach(entry => {
+
+          if(!entry.isIntersecting) return;
+
+          const imagen = entry.target;
+
+          if(imagen.dataset.src){
+
+            cargarPosterConAnimacion(imagen,imagen.dataset.src);
+            delete imagen.dataset.src;
+
+          }
+
+          observer.unobserve(imagen);
+
+        });
+
+      },
+      {rootMargin:"300px"}
+    );
+
+    observer.observe(img);
+
+  }else{
+
+    if(img.dataset.src){
+
+      cargarPosterConAnimacion(img,img.dataset.src);
+      delete img.dataset.src;
+
+    }
+
+  }
+
+}
+
+/* ================= LOADING ================= */
+
+function showLoading(){
+  loading.classList.remove("hide");
+}
+
+function hideLoading(){
+  loading.classList.add("hide");
+}
+
+/* ================= CARGA INICIAL ================= */
+
+(async()=>{
+
+  showLoading();
+
+  try{
+
+    if(series.length===0){
+
+      mensajeVacio.style.display = "block";
+
+    }else{
+
+      await cargarTMDB();
+
+      mensajeVacio.style.display = "none";
+
+    }
+
+  }catch(error){
+
+    console.log("Error al cargar el catálogo:",error);
+
+  }finally{
+
+    hideLoading();
+
+  }
+
+})();
+
+</script>
+
+<script>
+
+/* ================= CONEXIÓN ================= */
+
+const modal = document.getElementById("connectionModal");
+const toast = document.getElementById("toast");
+
+let wasOffline = false;
+
+function showToast(message){
+
+  toast.textContent = message;
+  toast.classList.add("show");
+
+  setTimeout(()=>{
+    toast.classList.remove("show");
+  },3000);
+
+}
+
+function updateConnectionStatus(){
+
+  if(!navigator.onLine){
+
+    modal.classList.add("active");
+    wasOffline = true;
+
+  }else{
+
+    modal.classList.remove("active");
+
+    if(wasOffline){
+
+      showToast("✅ ¡Conexión restaurada!");
+      wasOffline = false;
+
+    }
+
+  }
+
+}
+
+window.addEventListener("load",updateConnectionStatus);
+window.addEventListener("offline",updateConnectionStatus);
+window.addEventListener("online",updateConnectionStatus);
+
+</script>
+
+<script>
+
+/* ================= BLOQUEOS ================= */
+
+document.addEventListener("dragstart",function(event){
+  event.preventDefault();
+});
+
+document.addEventListener("selectstart",function(event){
+  event.preventDefault();
+});
+
+</script>
+
+<script src="https://pl29062337.profitablecpmratenetwork.com/e5/ef/1f/e5ef1f01266a4ac20b8edfb4cfd1565d.js"></script>
+
+</body>
+</html>
